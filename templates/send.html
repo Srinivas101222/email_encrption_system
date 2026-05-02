@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Secure Mail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📧 Send Secure Mail</h1>
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('send') }}">
+            <div class="form-group">
+                <label for="receiver_email">Receiver Email Address:</label>
+                <input type="email" id="receiver_email" name="receiver_email" 
+                       placeholder="recipient@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Your Message:</label>
+                <textarea id="message" name="message" rows="6" 
+                          placeholder="Type your message here... (Try using words like 'password' or 'bank' to trigger auto-encryption)"
+                          required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">🔒 Send Secure Mail</button>
+        </form>
+
+        {% if encrypted_message %}
+            <div class="result-box">
+                <h3>Encrypted Message:</h3>
+                <textarea class="encrypted-output" readonly>{{ encrypted_message }}</textarea>
+                <p class="hint">Copy this encrypted text and share it with the recipient if email sending failed.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decrypt Message</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔓 Decrypt Message</h1>
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('decrypt') }}">
+            <div class="form-group">
+                <label for="encrypted_text">Paste Encrypted Text:</label>
+                <textarea id="encrypted_text" name="encrypted_text" rows="6"
+                          placeholder="Paste the encrypted message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-secondary">🔑 Decrypt Message</button>
+        </form>
+
+        {% if decrypted_message %}
+            <div class="result-box success">
+                <h3>✅ Decrypted Message:</h3>
+                <p class="decrypted-text">{{ decrypted_message }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

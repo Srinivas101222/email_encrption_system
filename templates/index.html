@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Email Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Secure Email Web App</h1>
+        <p class="subtitle">Automated Encryption for Sensitive Communication</p>
+        <p class="description">
+            This application automatically detects sensitive content in your messages
+            and encrypts them using <strong>AES encryption</strong> before sending via email.
+            The recipient can decrypt the message using the Decrypt page.
+        </p>
+        <div class="nav-buttons">
+            <a href="{{ url_for('send') }}" class="btn btn-primary">📧 Send Secure Mail</a>
+            <a href="{{ url_for('decrypt') }}" class="btn btn-secondary">🔓 Decrypt Message</a>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <h3>🤖 Auto-Detection</h3>
+                <p>Detects keywords like "password", "bank", "confidential" and auto-encrypts.</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 AES Encryption</h3>
+                <p>Messages are encrypted with AES-128 CBC mode for secure transmission.</p>
+            </div>
+            <div class="feature">
+                <h3>📬 Email Delivery</h3>
+                <p>Encrypted messages are sent via Gmail SMTP securely.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
